@@ -24,6 +24,30 @@
           "value": "这一判据把正规子群的判定问题化为只需利用各因子阶数的检验。例如，两个不同指标处的因子同阶时，相应的两个单元素子集给出相同的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty family gives the trivial group and the sole subset has product 1. Equal-order factors in distinct coordinates give separate singleton subsets and equal products.",
+        "correspondence": {
+          "conclusion": "The product has property D exactly when distinct subsets of the index set have distinct products of the orders of the factors indexed by those subsets.",
+          "correspondence": "The README and bilingual portal statements spell out the finite indexed domain and the subset-order equivalence. The frozen Lean proposition expresses the same equivalence using a dependent product and finsets.",
+          "definitions": "Definition 1.1 on p. 1 says the orders of normal subgroups of a finite group are distinct. At the frozen target the factor orders and normal subgroup orders are finite natural cardinalities.",
+          "hypotheses": "The index set is finite, and each factor is a finite nonabelian simple group. The Lean typeclass binders and pointwise noncommutativity premise express these assumptions.",
+          "reviewer": "site-review-xbME-5I2uguwvCEtvPcvjM8acyuIqG0bRHmaANIlTTU",
+          "scope": "The review covers the direct-product clause of Das's Problem 7.3. The opening nonsolvable classification and the final perfect-group question have their own source coordinates.",
+          "source_statement": "Angsuman Das, arXiv:2611.36043v1, §7, printed p. 9, Problem 7.3 asks when a direct product of non-abelian simple groups has property D. Section 2 fixes the paper's finite-group setting."
+        },
+        "dependencies": "The source correspondence rests on §1 Definition 1.1, the finite-group convention in §2, and the direct-product clause of §7 Problem 7.3. `Target.lean` imports Mathlib. The solution cites TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "All finite index types and indexed families of finite nonabelian simple groups are allowed. The subsets are finsets of coordinate labels, and the order map takes natural-number values.",
+        "evidence": {
+          "audit_sha256": "c8b8ce3f8b7394f21b50f261c754c9d0dd0286f068421f076ffa61f266f33210",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79918515581788d019030d95540986662035c2cb6cab90f759859867d2a3b076"
+        },
+        "nonvacuity": "The singleton A5 family satisfies the criterion. The two-coordinate family (A5, A5) satisfies the factor assumptions and exhibits a collision, so the criterion gives both outcomes on actual inputs.",
+        "preparer": "site-publication-319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
+        "reviewer": "site-review-xbME-5I2uguwvCEtvPcvjM8acyuIqG0bRHmaANIlTTU",
+        "source_sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0",
+        "target_digest": "a47c6496e22e47b891e858caf40f197069c97bc3826d118a1ebb03e0986e5ce2"
+      },
       "source": {
         "authors": [
           "Angsuman Das"
@@ -34,7 +58,7 @@
         "revision": "319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
         "sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a47c6496e22e47b891e858caf40f197069c97bc3826d118a1ebb03e0986e5ce2"
     }
   }
