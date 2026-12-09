@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton index types are allowed. Coordinates can carry isomorphic groups or the very same group.",
+      "clause": "finite-indexed-family",
+      "conclusion": "The equivalence applies to each such family and gives a test for its entire direct product.",
+      "definitions": "The dependent function type carries the direct product with pointwise multiplication. The family assigns a carrier and a group structure to each index.",
+      "dependencies": "The finite group convention is explicit at the start of §2 of Das v1. The target uses the finite type, group, and simple group definitions from Mathlib.",
+      "hypotheses": "`Finite ι` and the pointwise `Finite` instances ensure the whole product is finite. Pointwise `IsSimpleGroup` and failure of commutativity impose precisely the factor restrictions.",
+      "nonvacuity": "A singleton index type with factor A5 satisfies the hypotheses. Two copies of A5 form another permitted family.",
+      "quantifiers": "Lean quantifies over every finite index type and every family of carriers indexed by it. The two universes let the indices and the carriers have independent universe levels.",
+      "scope_and_credit": "Problem 7.3 asks about direct products of non-abelian simple groups. This clause records the domain of that subquestion as posed by Das.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom and top subgroups are included, and may coincide in the trivial group. All comparisons then satisfy the implication.",
+      "clause": "property-d",
+      "conclusion": "An equality of the two finite subgroup orders implies equality of the subgroups. In contrapositive form this says distinct normal subgroups have distinct orders.",
+      "definitions": "`Subgroup` gives an actual subgroup with a subgroup-element subtype. `Nat.card U` counts this subtype when the ambient group is finite.",
+      "dependencies": "The definition uses Mathlib's `Subgroup.Normal` and `Nat.card`. Definition 1.1 in §1 of Das v1 gives the underlying mathematical definition.",
+      "hypotheses": "The two normality premises refer to the same ambient group. The group in the application of the predicate is finite by the factor and index assumptions.",
+      "nonvacuity": "A5 satisfies the definition because its only normal subgroups have orders 1 and 60. In A5 × A5 the two coordinate copies violate it.",
+      "quantifiers": "The two subgroup variables range independently over all subgroups of the ambient group. Each must be normal for the equal-order implication to apply.",
+      "scope_and_credit": "Das supplies Definition 1.1 for finite groups. The Lean definition is used on the finite product specified in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map compares the empty subset with all other subsets and compares distinct subsets regardless of their sizes.",
+      "clause": "subset-order-criterion",
+      "conclusion": "Property D forces equal-order coordinate subproducts to coincide, after which their index sets agree. Conversely, every normal subgroup is a coordinate subproduct, so injectivity recovers it from its order.",
+      "definitions": "For each index subset the big operator multiplies the natural cardinalities of the selected carriers. Each cardinality is the order of its factor group.",
+      "dependencies": "Mathlib supplies `Finset`, finite products and cardinality. The pinned TrureTuring proof establishes normality, unique support and the order formula for coordinate subproducts.",
+      "hypotheses": "Only finiteness, simplicity and noncommutativity are assumed for the factors. Subset-order injectivity appears on one side of the equivalence.",
+      "nonvacuity": "For one A5 factor the subset products are 1 and 60. For two A5 factors the two singleton subsets have the same product, so the criterion detects failure of property D.",
+      "quantifiers": "`Function.Injective` compares every pair of finite sets of indices. Finiteness of the index type means every subset is represented by one of these finsets.",
+      "scope_and_credit": "Das asks when the direct product has property D. TrureTuring Blueprint Theorem 1.5 gives the subset-order criterion formalized by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty family the sole subset maps to 1. For one factor the empty and full subset are distinguished because a nonabelian simple factor has order greater than 1.",
+      "clause": "empty-and-repeated-factors",
+      "conclusion": "The empty product group has property D and its subset-order map is injective. Equal-order factors at different labels give a collision and the corresponding two normal subgroup witnesses.",
+      "definitions": "Finsets select coordinate labels. Different labels remain distinct even when the assigned carriers have equal cardinalities or are definitionally equal.",
+      "dependencies": "The empty-product convention comes from the natural-number product on Mathlib finsets. Simplicity and noncommutativity give nontrivial coordinate groups.",
+      "hypotheses": "The index type can be empty, and each assumption on factors is then satisfied vacuously. Repeated carriers remain permitted for every nonempty index type.",
+      "nonvacuity": "The indexed family of two copies of A5 has distinct singleton subsets both mapping to 60, and the empty index family has exactly one subset.",
+      "quantifiers": "The type of indices need only be finite. For every index the pointwise group hypotheses apply, and the subset comparison ranges over all finsets.",
+      "scope_and_credit": "The README spells out the standard empty-product convention and indexed multiplicities. Both fit the direct-product scope in Das and the fixed TrureTuring criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79918515581788d019030d95540986662035c2cb6cab90f759859867d2a3b076",
+  "repository": "lean4human/L4H-20261209-090212-F123-DasPropertyDSimpleProducts",
+  "reviewer_operation": "site-review-xbME-5I2uguwvCEtvPcvjM8acyuIqG0bRHmaANIlTTU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Das's Problem 7.3 in arXiv:2611.36043v1 asks when a direct product of non-abelian simple groups has property D. Definition 1.1 supplies the normal subgroup condition, and §2 fixes finite groups throughout. The frozen manuscript spells out a full answer for this clause as a necessary and sufficient subset-product criterion, and the Lean proposition preserves all finite indexed families, the definition of D, both implications, and the empty and repeated-factor cases. The fixed TrureTuring declaration supplies the criterion. The two other questions in Problem 7.3 concern general nonsolvable groups and perfect groups.",
+  "source_digest": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0",
+  "target_id": "proposition"
+}

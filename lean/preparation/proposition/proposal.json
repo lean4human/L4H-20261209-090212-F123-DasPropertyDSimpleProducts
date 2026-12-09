@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I$ be a finite set and let $(S_i)_{i\\in I}$ be a family of finite nonabelian simple groups.",
+      "id": "finite-indexed-family",
+      "lean_fragment": "∀ (ι : Type u) [Finite ι] (S : ι → Type v)\n    [∀ i, Group (S i)] [∀ i, Finite (S i)] [∀ i, IsSimpleGroup (S i)],\n    (∀ i, ¬ IsMulCommutative (S i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite group has property D if any two normal subgroups of the same order are equal.",
+      "id": "property-d",
+      "lean_fragment": "def DasPropertyD (G : Type*) [Group G] : Prop :=\n  ∀ U V : Subgroup G, U.Normal → V.Normal → Nat.card U = Nat.card V → U = V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine when $\\prod_{i\\in I} S_i$ has property D. Show that it has property D if and only if the map $J\\mapsto\\prod_{j\\in J}\\lvert S_j\\rvert$ is injective on all subsets $J\\subseteq I$.",
+      "id": "subset-order-criterion",
+      "lean_fragment": "(DasPropertyD (∀ i, S i) ↔\n        Function.Injective (fun J : Finset ι => ∏ j ∈ J, Nat.card (S j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factors are indexed, so repeated factors at different indices are allowed. All subsets of $I$ are included, with the empty product equal to $1$. The case $I=\\varnothing$ is included.",
+      "id": "empty-and-repeated-factors",
+      "lean_fragment": "∀ (ι : Type u) [Finite ι] (S : ι → Type v)\n    [∀ i, Group (S i)] [∀ i, Finite (S i)] [∀ i, IsSimpleGroup (S i)],\n    (∀ i, ¬ IsMulCommutative (S i)) →\n      (DasPropertyD (∀ i, S i) ↔\n        Function.Injective (fun J : Finset ι => ∏ j ∈ J, Nat.card (S j)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the necessary and sufficient subset-product test for every finite indexed family. The formal proof identifies the normal subgroups with coordinate subproducts and computes their orders.",
+      "credit": "Angsuman Das posed the direct-product question in arXiv:2611.36043v1, Problem 7.3, and defined property D in Definition 1.1. The fixed TrureTuring Blueprint records the subset-order criterion as repository-derived Theorem 1.5.",
+      "motivation": "Das asks which direct products of finite nonabelian simple groups have property D. The criterion lets one decide this from the orders of the indexed factors.",
+      "statement": "Let $I$ be a finite set and let $(S_i)_{i\\in I}$ be a family of finite nonabelian simple groups. A finite group has property D if any two normal subgroups of the same order are equal. Determine when $\\prod_{i\\in I} S_i$ has property D. Show that it has property D if and only if the map $J\\mapsto\\prod_{j\\in J}\\lvert S_j\\rvert$ is injective on all subsets $J\\subseteq I$.",
+      "title": "Property D for direct products of finite nonabelian simple groups (Das’s Problem 7.3)"
+    },
+    "zh": {
+      "contribution": "Lean 对每一族由有限集合索引的有限非阿贝尔单群给出充要判据。形式证明把正规子群确定为坐标子直积，并计算其阶数。",
+      "credit": "Angsuman Das 在 arXiv:2611.36043v1 的问题 7.3 提出直积子问，并在定义 1.1 给出性质 D。固定的 TrureTuring Blueprint 将子集乘积判据登记为仓库推出的定理 1.5。",
+      "motivation": "Das 询问哪些有限非阿贝尔单群的直积具有性质 D。子集乘积判据只用各指标处的因子阶数即可作出判定。",
+      "statement": "设 $I$ 为有限集合，$(S_i)_{i\\in I}$ 为一族有限非阿贝尔单群。若一个有限群中任意两个同阶的正规子群都相等，则称该群具有性质 D。判定 $\\prod_{i\\in I} S_i$ 何时具有性质 D。证明它具有性质 D 的充要条件是映射 $J\\mapsto\\prod_{j\\in J}\\lvert S_j\\rvert$ 在 $I$ 的所有子集 $J\\subseteq I$ 上为单射。",
+      "title": "有限非阿贝尔单群直积的性质 D（Das 问题 7.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090212-F123-DasPropertyDSimpleProducts",
+  "review_scope": {
+    "boundary_cases": "The empty family gives the trivial group and the sole subset has product 1. Equal-order factors in distinct coordinates give separate singleton subsets and equal products.",
+    "correspondence": {
+      "conclusion": "The product has property D exactly when distinct subsets of the index set have distinct products of the orders of the factors indexed by those subsets.",
+      "correspondence": "The README and bilingual portal statements spell out the finite indexed domain and the subset-order equivalence. The frozen Lean proposition expresses the same equivalence using a dependent product and finsets.",
+      "definitions": "Definition 1.1 on p. 1 says the orders of normal subgroups of a finite group are distinct. At the frozen target the factor orders and normal subgroup orders are finite natural cardinalities.",
+      "hypotheses": "The index set is finite, and each factor is a finite nonabelian simple group. The Lean typeclass binders and pointwise noncommutativity premise express these assumptions.",
+      "reviewer": "site-review-xbME-5I2uguwvCEtvPcvjM8acyuIqG0bRHmaANIlTTU",
+      "scope": "The review covers the direct-product clause of Das's Problem 7.3. The opening nonsolvable classification and the final perfect-group question have their own source coordinates.",
+      "source_statement": "Angsuman Das, arXiv:2611.36043v1, §7, printed p. 9, Problem 7.3 asks when a direct product of non-abelian simple groups has property D. Section 2 fixes the paper's finite-group setting."
+    },
+    "dependencies": "The source correspondence rests on §1 Definition 1.1, the finite-group convention in §2, and the direct-product clause of §7 Problem 7.3. `Target.lean` imports Mathlib. The solution cites TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "All finite index types and indexed families of finite nonabelian simple groups are allowed. The subsets are finsets of coordinate labels, and the order map takes natural-number values.",
+    "nonvacuity": "The singleton A5 family satisfies the criterion. The two-coordinate family (A5, A5) satisfies the factor assumptions and exhibits a collision, so the criterion gives both outcomes on actual inputs.",
+    "preparer": "site-publication-319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
+    "reviewer": "site-review-xbME-5I2uguwvCEtvPcvjM8acyuIqG0bRHmaANIlTTU",
+    "source_sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0",
+    "target_digest": "a47c6496e22e47b891e858caf40f197069c97bc3826d118a1ebb03e0986e5ce2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Angsuman Das"
+    ],
+    "locator": "arXiv:2611.36043v1, §7, printed p. 9, Problem 7.3, the clause “determine when a direct product of non-abelian simple groups … has property D”.",
+    "path": "README.md",
+    "prior_credit": "Das poses the direct-product question. TrureTuring proves the subset-product criterion for every finite indexed family in D5.S3.FiniteGroups.NormalSubgroupOrders.propertyD_pi_iff_subset_order_injective, as recorded in its Blueprint, Theorem 1.5, at the cited revision.",
+    "revision": "319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
+    "sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0"
+  },
+  "source_digest": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0",
+  "sources": {
+    "README.md": {
+      "sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v\n\n/-- A group's normal subgroups are determined by their orders. -/\ndef DasPropertyD (G : Type*) [Group G] : Prop :=\n  ∀ U V : Subgroup G, U.Normal → V.Normal → Nat.card U = Nat.card V → U = V\n\n/-- The subset-product criterion in the direct-product clause of Das's Problem 7.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ι : Type u) [Finite ι] (S : ι → Type v)\n    [∀ i, Group (S i)] [∀ i, Finite (S i)] [∀ i, IsSimpleGroup (S i)],\n    (∀ i, ¬ IsMulCommutative (S i)) →\n      (DasPropertyD (∀ i, S i) ↔\n        Function.Injective (fun J : Finset ι => ∏ j ∈ J, Nat.card (S j)))\n",
+    "state": "preparing",
+    "target_digest": "a47c6496e22e47b891e858caf40f197069c97bc3826d118a1ebb03e0986e5ce2"
+  },
+  "target_id": "proposition"
+}
