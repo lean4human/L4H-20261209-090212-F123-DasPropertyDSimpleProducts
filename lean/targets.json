@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090212-F123-DasPropertyDSimpleProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I$ be a finite set and let $(S_i)_{i\\in I}$ be a family of finite nonabelian simple groups. A finite group has property D if any two normal subgroups of the same order are equal. Determine when $\\prod_{i\\in I} S_i$ has property D. Show that it has property D if and only if the map $J\\mapsto\\prod_{j\\in J}\\lvert S_j\\rvert$ is injective on all subsets $J\\subseteq I$.",
+          "title": "Property D for direct products of finite nonabelian simple groups (Das’s Problem 7.3)",
+          "value": "The criterion reduces the normal-subgroup question to a test using the factor orders. For instance, two factors of the same order at distinct indices give a collision between the corresponding singleton subsets."
+        },
+        "zh": {
+          "statement": "设 $I$ 为有限集合，$(S_i)_{i\\in I}$ 为一族有限非阿贝尔单群。若一个有限群中任意两个同阶的正规子群都相等，则称该群具有性质 D。判定 $\\prod_{i\\in I} S_i$ 何时具有性质 D。证明它具有性质 D 的充要条件是映射 $J\\mapsto\\prod_{j\\in J}\\lvert S_j\\rvert$ 在 $I$ 的所有子集 $J\\subseteq I$ 上为单射。",
+          "title": "有限非阿贝尔单群直积的性质 D（Das 问题 7.3）",
+          "value": "这一判据把正规子群的判定问题化为只需利用各因子阶数的检验。例如，两个不同指标处的因子同阶时，相应的两个单元素子集给出相同的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Angsuman Das"
+        ],
+        "locator": "arXiv:2611.36043v1, §7, printed p. 9, Problem 7.3, the clause “determine when a direct product of non-abelian simple groups … has property D”.",
+        "path": "README.md",
+        "prior_credit": "Das poses the direct-product question. TrureTuring proves the subset-product criterion for every finite indexed family in D5.S3.FiniteGroups.NormalSubgroupOrders.propertyD_pi_iff_subset_order_injective, as recorded in its Blueprint, Theorem 1.5, at the cited revision.",
+        "revision": "319d5a5224ddf13ea515e0f499ef2e76e7099a4a",
+        "sha256": "8714d6ba4347d1c917c5618f1def655b67d50405df88b1cc1e914782b9d3aed0"
+      },
+      "state": "preparing",
+      "target_digest": "a47c6496e22e47b891e858caf40f197069c97bc3826d118a1ebb03e0986e5ce2"
+    }
+  }
 }
